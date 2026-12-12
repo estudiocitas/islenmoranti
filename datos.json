@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "actualizado": "",
+  "marca": {
+    "nombre": "Islen Moranti",
+    "nombreCorto": "Islen",
+    "iniciales": "IM",
+    "instagram": "islenmoranti",
+    "idiomas": [
+      "es",
+      "en",
+      "pt"
+    ],
+    "idiomaInicial": "es",
+    "tema": "violeta",
+    "roles": {
+      "es": "Belleza y cuidado personal",
+      "en": "Beauty and self-care",
+      "pt": "Beleza e cuidados pessoais"
+    },
+    "frase": {
+      "es": "Tu momento de belleza, a tu hora.",
+      "en": "Your beauty moment, on your schedule.",
+      "pt": "Seu momento de beleza, no seu horário."
+    }
+  },
+  "contacto": {
+    "whatsapp": "",
+    "lugar": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "pago": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "deposito": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    }
+  },
+  "categorias": [
+    {
+      "id": "manicura",
+      "tipo": "manicura",
+      "nombre": {},
+      "servicios": []
+    },
+    {
+      "id": "pedicura",
+      "tipo": "pedicura",
+      "nombre": {},
+      "servicios": []
+    },
+    {
+      "id": "cejas",
+      "tipo": "cejas",
+      "nombre": {},
+      "servicios": []
+    }
+  ],
+  "servicios": {
+    "manicura": [],
+    "entrenamiento": []
+  },
+  "fidelidad": {
+    "activa": false,
+    "meta": 10,
+    "premio": {},
+    "regla": {}
+  },
+  "tarjetas": {},
+  "horario": {
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "bloques": [
+      "08-10",
+      "10-12",
+      "12-14",
+      "14-16",
+      "16-18",
+      "18-20"
+    ],
+    "modo": "libre",
+    "abre": "10:00",
+    "cierra": "19:00"
+  },
+  "bloqueos": {},
+  "ocupados": {},
+  "entrenos": [],
+  "fotos": []
+}

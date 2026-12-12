@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="icon-192.png" />
+    <title>Mey Laffita — Manicura y Entrenamiento</title>
+    <meta name="theme-color" content="#123325" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="fonts.css?v=9" />
+    <link rel="stylesheet" href="temas.css?v=9" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f1e8;
+        --bg-soft: #efe9db;
+        --surface: #fffdf8;
+        --surface-2: #faf6ec;
+        --ink: #1a2620;
+        --ink-soft: #43534a;
+        --muted: #65735f;
+        --line: #ddd3bd;
+        --brand: #1d4d38;
+        --brand-deep: #123325;
+        --brand-ink: #ffffff;
+        --accent: #b98a2f;
+        --accent-strong: #7f5a14;
+        --accent-soft: #f0e3c2;
+        --muscle-primary: #dc2626;
+        --muscle-secondary: #f59e0b;
+        --danger: #a33b2e;
+        --shadow: 0 10px 30px rgba(29, 55, 40, 0.10);
+        --shadow-sm: 0 3px 12px rgba(29, 55, 40, 0.08);
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 10px;
+        --on-accent: #241a04;
+        --mono-ink: #f3e7c8;
+        --hero-bg: linear-gradient(135deg, #0c2619 0%, #17402d 60%, #1f5a40 100%);
+        --hero-shadow: 0 14px 34px rgba(12, 38, 25, 0.28);
+        --hero-text: #efe9d8; --hero-title: #fdf9ee; --hero-gold: #ecc86e;
+        --hero-ring: #e6c36a; --hero-ring-soft: rgba(230, 195, 106, 0.7);
+        --hero-mono-ink: #fbefcf; --hero-mono-bg: rgba(255, 255, 255, 0.06);
+        --hero-link: #fbefcf; --hero-link-line: rgba(251, 239, 207, 0.6);
+        --hero-dots: rgba(232, 196, 108, 0.26);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1511;
+          --bg-soft: #111b15;
+          --surface: #16211a;
+          --surface-2: #1a271e;
+          --ink: #eef3ec;
+          --ink-soft: #c3d0c2;
+          --muted: #8fa393;
+          --line: #2c3d31;
+          --brand: #2e7d57;
+          --brand-deep: #0f2c1e;
+          --accent: #d9b45c;
+          --accent-strong: #e8c877;
+          --accent-soft: #3a3220;
+          --muscle-primary: #dc2626;
+          --muscle-secondary: #f59e0b;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, input, textarea { font: inherit; }
+      button, select, summary { min-height: 2.75rem; }
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      a { color: var(--brand); }
+      h1, h2, h3, .display { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: 0.01em; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 1060px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .brandmark { display: flex; align-items: center; gap: 11px; min-width: 0; }
+      .monogram {
+        width: 42px; height: 42px; flex: 0 0 auto;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        outline: 1px solid var(--accent);
+        outline-offset: 2.5px;
+        background: var(--brand-deep);
+        color: var(--mono-ink);
+        display: grid; place-items: center;
+        font-family: "Marcellus", Georgia, serif;
+        font-size: 17px; letter-spacing: 0.06em;
+      }
+      .brandmark .bname { font-family: "Marcellus", Georgia, serif; font-size: 19px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brandmark > div:last-child { min-width: 0; }
+      .brandmark .bsub { font-size: 11.5px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+      .topbar .spacer { flex: 1; }
+      .theme-pick { flex: 0 0 auto; }
+      .topbar-in { position: relative; }
+      .theme-toggle {
+        width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft); display: grid; place-items: center; cursor: pointer; padding: 0;
+      }
+      .theme-toggle svg { width: 22px; height: 22px; }
+      .theme-toggle[aria-expanded="true"] { border-color: var(--brand); color: var(--brand); }
+      .theme-menu {
+        position: absolute; right: 12px; top: calc(100% + 2px); z-index: 60; width: min(250px, calc(100vw - 24px));
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+        box-shadow: var(--shadow); padding: 8px;
+      }
+      .theme-menu h4 { margin: 4px 8px 6px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .theme-opt {
+        display: flex; align-items: center; gap: 10px; width: 100%; min-height: 2.75rem; padding: 6px 8px;
+        border: 0; background: transparent; color: var(--ink); border-radius: var(--radius-sm);
+        font: inherit; font-weight: 700; font-size: 14.5px; text-align: left; cursor: pointer;
+      }
+      .theme-opt:hover { background: var(--surface-2); }
+      .theme-opt[aria-checked="true"] { background: var(--accent-soft); }
+      .theme-opt .sw { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid; }
+      .theme-opt .ck { margin-left: auto; color: var(--brand); font-weight: 800; }
+      @media (max-width: 400px) { .lang-toggle button { padding: 0 9px; } .topbar-in { gap: 8px; } }
+      .lang-toggle {
+        display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface); padding: 3px; gap: 2px;
+      }
+      .lang-toggle button {
+        min-height: 2.25rem; border: 0; background: transparent; color: var(--ink-soft);
+        border-radius: 999px; padding: 0 16px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+      @media (max-width: 520px) {
+        .brandmark .bsub { display: none; }
+        .brandmark .bname { font-size: 17.5px; }
+      }
+      .backbar { display: none; padding: 14px 0 0; }
+      .backbar.show { display: block; }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 0 18px 0 12px; font-weight: 700; cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+      .back-btn svg { width: 18px; height: 18px; }
+
+      /* ---------- Views ---------- */
+      .view { display: none; }
+      .view.active { display: block; animation: rise 0.35s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        margin-top: 22px;
+        background: var(--hero-bg);
+        color: var(--hero-text);
+        box-shadow: var(--hero-shadow);
+        border-radius: var(--radius-lg);
+        padding: 34px 30px;
+        display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
+        position: relative; overflow: hidden;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image: radial-gradient(var(--hero-dots) 1px, transparent 1.4px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(105deg, transparent 55%, black);
+        -webkit-mask-image: linear-gradient(105deg, transparent 55%, black);
+      }
+      .hero-mono {
+        width: 118px; height: 118px; border-radius: 50%;
+        border: 2px solid var(--hero-ring);
+        outline: 1px solid var(--hero-ring-soft); outline-offset: 5px;
+        display: grid; place-items: center;
+        font-family: "Marcellus", Georgia, serif; font-size: 44px; letter-spacing: 0.05em;
+        color: var(--hero-mono-ink); background: var(--hero-mono-bg);
+      }
+      .hero h1 { margin: 0 0 4px; font-size: clamp(30px, 5vw, 42px); color: var(--hero-title); }
+      .hero .roles { color: var(--hero-gold); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12.5px; margin: 0 0 10px; }
+      .hero .tagline { margin: 0; font-size: 17.5px; color: var(--hero-text); max-width: 46ch; }
+      .hero .ig { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; color: var(--hero-link); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--hero-link-line); padding-bottom: 2px; min-height: 2rem; }
+      .hero .ig svg { width: 17px; height: 17px; }
+      @media (max-width: 620px) {
+        .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 30px 22px; }
+        .hero-mono { width: 96px; height: 96px; font-size: 36px; }
+      }
+
+      /* ---------- Home nav cards ---------- */
+      .navgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+      @media (max-width: 620px) { .navgrid { grid-template-columns: 1fr; } }
+      .navcard {
+        text-align: left; border: 1px solid var(--line); background: var(--surface);
+        border-radius: var(--radius-lg); padding: 22px; cursor: pointer;
+        display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+        box-shadow: var(--shadow-sm); width: 100%; color: var(--ink);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .navcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+      .navcard .ic {
+        width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+        background: var(--accent-soft); color: var(--accent-strong);
+      }
+      .navcard .ic.green { background: color-mix(in srgb, var(--brand) 14%, var(--surface)); color: var(--brand); }
+      .navcard .ic svg { width: 27px; height: 27px; }
+      .navcard h3 { margin: 0 0 2px; font-size: 21px; }
+      .navcard p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .navcard .chev { color: var(--muted); }
+      .navcard .chev svg { width: 20px; height: 20px; display: block; }
+
+      /* ---------- Today strip ---------- */
+      .today {
+        margin-top: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+        background: var(--surface); padding: 22px; box-shadow: var(--shadow-sm);
+      }
+      .today-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+      .today h2 { margin: 0; font-size: 23px; }
+      .streak-chip {
+        display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14px;
+        background: var(--accent-soft); color: var(--accent-strong); border-radius: 999px; padding: 7px 14px;
+      }
+      .streak-chip svg { width: 16px; height: 16px; }
+      .week-dots { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+      .wdot { display: grid; justify-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+      .wdot i {
+        width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line);
+        display: grid; place-items: center; font-style: normal; color: transparent;
+        background: var(--surface-2);
+      }
+      .wdot.done i { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .wdot.today-dot i { border-color: var(--accent); border-width: 2.5px; }
+      .wdot svg { width: 15px; height: 15px; }
+      .today p.note { color: var(--ink-soft); margin: 14px 0 0; font-size: 15px; }
+      .today .go {
+        margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 999px;
+        padding: 0 22px; font-weight: 800; cursor: pointer;
+      }
+
+      /* ---------- Section scaffolding ---------- */
+      .sec-head { margin: 26px 0 6px; }
+      .sec-head h2 { margin: 0; font-size: clamp(26px, 4.4vw, 34px); }
+      .sec-head p { margin: 6px 0 0; color: var(--ink-soft); max-width: 62ch; }
+      .card {
+        border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-lg);
+        padding: 22px; box-shadow: var(--shadow-sm); margin-top: 16px;
+      }
+      .card h3 { margin: 0 0 6px; font-size: 20px; }
+      .card p { color: var(--ink-soft); }
+      .tbc {
+        display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        background: var(--accent-soft); color: var(--accent-strong); border-radius: 999px; padding: 4px 11px;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; padding: 0 24px; font-weight: 800; cursor: pointer; border: 0;
+        background: var(--brand); color: var(--brand-ink); text-decoration: none;
+      }
+      .btn.gold { background: var(--accent); color: var(--on-accent); }
+      .btn.ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      /* ---------- Service rows ---------- */
+      .svc-row {
+        display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center;
+        padding: 17px 2px; border-bottom: 1px dashed var(--line);
+      }
+      .svc-row:last-child { border-bottom: 0; }
+      .svc-row .sname { font-weight: 800; font-size: 16.5px; }
+      .svc-row .smeta { color: var(--muted); font-size: 14px; grid-column: 1; }
+      .svc-row .sprice { font-family: "Marcellus", Georgia, serif; font-size: 18px; color: var(--accent-strong); white-space: nowrap; }
+
+      /* ---------- Exercise list ---------- */
+      .ex-row {
+        width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr auto; gap: 15px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+        padding: 16px 18px; margin-top: 12px; cursor: pointer; color: var(--ink); box-shadow: var(--shadow-sm);
+      }
+      .ex-row .num {
+        width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--brand-ink);
+        display: grid; place-items: center; font-family: "Marcellus", Georgia, serif; font-size: 17px;
+      }
+      .ex-row h4 { margin: 0; font-size: 17px; font-weight: 800; font-family: "Manrope", sans-serif; }
+      .ex-row p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+      .ex-row .chev { color: var(--muted); }
+      .ex-row .chev svg { width: 19px; height: 19px; display: block; }
+      .express {
+        margin-top: 16px; border: 1.5px dashed var(--accent); border-radius: var(--radius-md);
+        padding: 16px 18px; background: var(--surface-2);
+        display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+      }
+      .express strong { font-size: 16.5px; }
+      .express span { color: var(--ink-soft); font-size: 14.5px; }
+
+      /* ---------- Workout of the day, infographic table ---------- */
+      .wod-table { margin-top: 8px; }
+      .wod-head, .wod-row {
+        display: grid; grid-template-columns: 1.3fr 0.6fr 1fr; gap: 8px 16px; align-items: center;
+      }
+      .wod-head {
+        padding: 10px 2px; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
+        font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      }
+      .wod-row { padding: 14px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+      .wod-row:last-child { border-bottom: 0; }
+      .wod-ex { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .wod-ex .num {
+        width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: var(--brand); color: var(--brand-ink);
+        display: grid; place-items: center; font-family: "Marcellus", Georgia, serif; font-size: 15.5px;
+      }
+      .wod-pose { flex: 0 0 auto; }
+      .wod-pose svg { width: 92px; height: auto; display: block; }
+      .wod-name { font-weight: 800; font-size: 16px; line-height: 1.3; }
+      .wod-sets strong { display: block; font-family: "Marcellus", Georgia, serif; font-size: 21px; color: var(--brand); line-height: 1.15; }
+      .wod-sets span { font-weight: 700; color: var(--ink-soft); font-size: 14.5px; }
+      .wod-target { display: flex; gap: 13px; align-items: center; min-width: 0; }
+      .wod-mini { flex: 0 0 auto; }
+      .wod-mini svg { width: 46px; height: auto; display: block; }
+      .wod-names { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+      .wod-names .p { color: var(--muscle-primary); font-weight: 800; }
+      @media (max-width: 620px) {
+        .wod-head { display: none; }
+        .wod-row { grid-template-columns: 1fr auto; grid-template-areas: "ex ex" "sets target"; row-gap: 10px; }
+        .wod-ex { grid-area: ex; }
+        .wod-sets { grid-area: sets; }
+        .wod-target { grid-area: target; }
+        .wod-pose svg { width: 76px; }
+      }
+
+      /* ---------- Exercise detail ---------- */
+      .equip-chip {
+        display: inline-flex; gap: 8px; align-items: center; background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 700;
+      }
+      .equip-chip b { color: var(--brand); }
+      .map-flex { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: start; margin-top: 8px; }
+      @media (max-width: 620px) { .map-flex { grid-template-columns: 1fr; justify-items: center; } }
+      .map-figs { display: flex; gap: 18px; }
+      .map-fig { text-align: center; }
+      .map-fig figcaption { font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+      .map-fig svg { width: 118px; height: auto; display: block; }
+      .map-figs.big { flex-wrap: wrap; justify-content: center; }
+      .map-figs.big svg { width: min(400px, 92vw); }
+      @media (max-width: 620px) {
+        .map-figs.big { gap: 6px; }
+        .map-figs.big svg { width: min(310px, 82vw); }
+        #view-mapa .map-flex { margin-top: 0; }
+      }
+      .map-center { display: flex; justify-content: center; margin-top: 10px; }
+      /* ---------- Exercise pose figure ---------- */
+      .pose-box { margin: 4px 0 16px; display: grid; justify-items: center; gap: 4px; }
+      .pose-box svg { width: min(360px, 94%); height: auto; display: block; }
+      .pose-box figcaption { font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .pose-ground { stroke: var(--line); stroke-width: 2; }
+      .pl { fill: none; stroke: var(--ink-soft); stroke-linecap: round; stroke-linejoin: round; }
+      .pose-head { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 2.5; }
+      .pose-bench { stroke: var(--muted); stroke-width: 4; stroke-linecap: round; }
+      .pose-plate { fill: color-mix(in srgb, var(--ink) 58%, var(--surface)); }
+      .pose-hole { fill: var(--surface); }
+      .pose-bar { stroke: color-mix(in srgb, var(--ink) 58%, var(--surface)); stroke-width: 3; }
+      .pose-db { stroke: color-mix(in srgb, var(--ink) 58%, var(--surface)); stroke-width: 5; stroke-linecap: round; }
+      .pm { fill: none; stroke: color-mix(in srgb, var(--ink) 16%, var(--surface)); stroke-linecap: round; }
+      .pm.pm-p { stroke: var(--muscle-primary); }
+      .pm.pm-s { stroke: var(--muscle-secondary); }
+      .pmf { fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+      .pmf.pmf-p { fill: var(--muscle-primary); }
+      .pmf.pmf-s { fill: var(--muscle-secondary); }
+      .bm-region { fill: color-mix(in srgb, var(--ink) 13%, var(--surface)); stroke: color-mix(in srgb, var(--ink) 38%, transparent); stroke-width: 0.35; stroke-linejoin: round; }
+      .bm-region.primary { fill: var(--muscle-primary); stroke: color-mix(in srgb, var(--muscle-primary) 55%, #2a0a06); }
+      .bm-region.secondary { fill: var(--muscle-secondary); stroke: color-mix(in srgb, var(--muscle-secondary) 55%, #2a0a06); }
+      .bm-region.tap { cursor: pointer; }
+      .bm-region.tap:hover { stroke: var(--ink); stroke-width: 0.7; }
+      .bm-region.selected { stroke: var(--ink); stroke-width: 0.9; }
+      .lbl-line { stroke: var(--muted); stroke-width: 0.35; fill: none; }
+      .lbl-dot { fill: var(--ink-soft); }
+      .lbl { font-family: "Manrope", sans-serif; font-size: 4px; font-weight: 700; fill: var(--ink-soft); }
+      .lbl.p { fill: var(--muscle-primary); font-weight: 800; }
+      .tap-panel { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; }
+      .tap-panel h4 { margin: 0 0 10px; font-size: 19px; }
+      .tap-panel p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .tap-ex { display: flex; flex-wrap: wrap; gap: 9px; }
+      .pf-photo { padding: 0; border: 0; background: var(--surface-2, #eee); border-radius: 14px; overflow: hidden; aspect-ratio: 1; cursor: zoom-in; }
+      .pf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+      .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 10px; }
+      .lb-cap { color: #fff; margin: 10px 0 0; text-align: center; }
+      .lb-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.15); color: #fff; font-size: 18px; }
+      .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.15); color: #fff; font-size: 26px; }
+      .lb-nav.prev { left: 8px; } .lb-nav.next { right: 8px; }
+      .time-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+      .time-grid .chip { justify-content: center; text-align: center; padding: 10px 0; border-radius: 12px; width: 100%; height: auto; aspect-ratio: auto; }
+      .cat-ic { font-size: 1.15em; margin-right: 2px; }
+      .svc-cat h3 { display: flex; align-items: center; gap: 6px; }
+      .hint-sm { color: var(--muted); font-size: 14px; }
+      .stamp-card {
+        margin-top: 18px; border-radius: 22px; padding: 20px 18px 18px; background: var(--hero-bg); color: var(--hero-text);
+        box-shadow: var(--hero-shadow); position: relative; overflow: hidden;
+      }
+      .stamp-card::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--hero-dots) 1px, transparent 1px); background-size: 14px 14px; opacity: 0.5; pointer-events: none; }
+      .stamp-card > * { position: relative; z-index: 1; }
+      .stamp-card.demo { opacity: 0.9; }
+      .sc-top { display: flex; align-items: center; gap: 10px; }
+      .sc-mono { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--hero-ring); display: grid; place-items: center; font-family: "Marcellus", Georgia, serif; color: var(--hero-mono-ink); font-size: 14px; flex: 0 0 auto; }
+      .sc-biz { flex: 1; font-family: "Marcellus", Georgia, serif; font-size: 17px; color: var(--hero-title); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sc-count { font-weight: 800; color: var(--hero-gold); font-size: 15px; }
+      .sc-name { margin: 14px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hero-gold); }
+      .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--hero-ring-soft); display: grid; place-items: center; color: var(--hero-ring); }
+      .stamp svg { width: 58%; height: 58%; }
+      .stamp.on { background: var(--hero-gold); border: 2px solid var(--hero-gold); color: rgba(0, 0, 0, 0.7); }
+      .sc-prize { margin-top: 14px; font-size: 14.5px; line-height: 1.45; }
+      .sc-prize strong { color: var(--hero-title); font-size: 16px; }
+      .tap-lbl { margin: 10px 0 6px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .chip-days { font-weight: 600; opacity: 0.8; font-size: 12px; margin-left: 4px; }
+      .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .lib-search { width: 100%; min-height: 2.9rem; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit; }
+      .empty-note { color: var(--muted); margin: 14px 2px; }
+      .map-credit { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+      .legend h4 { margin: 14px 0 6px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-family: "Manrope", sans-serif; font-weight: 800; }
+      .legend h4:first-child { margin-top: 0; }
+      .legend ul { list-style: none; margin: 0; padding: 0; }
+      .legend li { display: flex; align-items: center; gap: 9px; padding: 3.5px 0; font-weight: 600; }
+      .legend .dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
+      .legend .dot.p { background: var(--muscle-primary); }
+      .legend .dot.s { background: var(--muscle-secondary); }
+      .tech-list { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: tech; }
+      .tech-list li {
+        counter-increment: tech; position: relative; padding: 9px 0 9px 42px; color: var(--ink-soft);
+        border-bottom: 1px dashed var(--line);
+      }
+      .tech-list li:last-child { border-bottom: 0; }
+      .tech-list li::before {
+        content: counter(tech); position: absolute; left: 0; top: 8px;
+        width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong);
+        display: grid; place-items: center; font-weight: 800; font-size: 13.5px;
+      }
+      .sets-table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+      .sets-table th { text-align: left; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 8px 6px; border-bottom: 1.5px solid var(--line); }
+      .sets-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      .sets-table tr.done td { opacity: 0.55; }
+      .sets-table input {
+        width: 100%; max-width: 84px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+        background: var(--surface-2); color: var(--ink); min-height: 2.5rem;
+      }
+      @media (max-width: 620px) {
+        .sets-table th, .sets-table td { padding: 7px 4px; }
+        .sets-table th { font-size: 10.5px; letter-spacing: 0.02em; }
+        .sets-table input { max-width: none; padding: 6px 5px; font-size: 14.5px; }
+        .set-done-btn { padding: 0 10px; font-size: 13.5px; }
+      }
+      .set-done-btn {
+        border: 1.5px solid var(--brand); color: var(--brand); background: transparent; border-radius: 999px;
+        padding: 0 15px; font-weight: 800; cursor: pointer; min-height: 2.5rem; white-space: nowrap;
+      }
+      .set-done-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+      .load-note { display: flex; gap: 9px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 13px 15px; margin-top: 14px; font-size: 14.5px; color: var(--ink-soft); }
+      .load-note svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; color: var(--accent-strong); }
+
+      /* ---------- Nutrition ---------- */
+      .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+      @media (max-width: 620px) { .macro-grid { grid-template-columns: 1fr 1fr; } }
+      .macro { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; }
+      .macro .mv { font-family: "Marcellus", Georgia, serif; font-size: 24px; }
+      .macro .ml { font-size: 13px; color: var(--muted); font-weight: 700; }
+      .bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, var(--surface)); margin-top: 9px; overflow: hidden; }
+      .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+      .bar.green i { background: var(--brand); }
+      .meal-row { display: flex; justify-content: space-between; gap: 14px; padding: 12px 2px; border-bottom: 1px dashed var(--line); }
+      .meal-row:last-child { border-bottom: 0; }
+      .meal-row .mn { font-weight: 700; }
+      .meal-row .md { color: var(--muted); font-size: 13.5px; }
+      .meal-row .mk { font-weight: 800; white-space: nowrap; }
+
+      /* ---------- Challenge ---------- */
+      .challenge-progress { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+      .ring { width: 92px; height: 92px; flex: 0 0 auto; }
+      .ring .track { stroke: color-mix(in srgb, var(--ink) 10%, var(--surface)); }
+      .ring .prog { stroke: var(--accent); }
+      .ring text { font-family: "Marcellus", Georgia, serif; fill: var(--ink); }
+      .medals { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .medal { font-size: 13px; font-weight: 800; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; color: var(--muted); background: var(--surface-2); }
+      .medal.hit { color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
+
+      /* ---------- Booking ---------- */
+      .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .cal-head h3 { margin: 0; }
+      .cal-nav { display: flex; gap: 8px; }
+      .cal-nav button {
+        width: 44px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+      }
+      .cal-nav button svg { width: 18px; height: 18px; }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+      .cal-dow { text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); padding: 4px 0; }
+      .cal-day {
+        aspect-ratio: 1; border: 1px solid transparent; background: transparent; color: var(--ink);
+        border-radius: 50%; cursor: pointer; font-weight: 600; font-size: 15px; padding: 0; min-height: 0;
+        display: grid; place-items: center;
+      }
+      .cal-day:not(:disabled):hover { border-color: var(--accent); }
+      .cal-day:disabled { color: var(--muted); opacity: 0.4; cursor: default; }
+      .cal-day.selected { background: var(--brand); color: var(--brand-ink); font-weight: 800; }
+      .cal-day.is-today { border-color: var(--accent); }
+      .cal-empty { aspect-ratio: 1; }
+      .field { margin-top: 18px; }
+      .field label { display: block; font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
+      .field select, .field input[type="text"] {
+        width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-md);
+        background: var(--surface-2); color: var(--ink);
+      }
+      .chips { display: flex; gap: 9px; flex-wrap: wrap; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+        padding: 0 20px; font-weight: 700; cursor: pointer;
+      }
+      .chips-scroll {
+        flex-wrap: nowrap; overflow-x: auto; position: relative;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px; margin: 0 -22px; padding-left: 22px; padding-right: 0;
+        scrollbar-width: none;
+      }
+      .chips-scroll::-webkit-scrollbar { display: none; }
+      .chips-scroll::after { content: ""; flex: 0 0 13px; }
+      .chips-scroll .chip { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: center; }
+      .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .msg-box {
+        width: 100%; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2);
+        color: var(--ink); padding: 15px; min-height: 110px; resize: vertical; line-height: 1.6;
+      }
+      .book-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .copied-note { font-weight: 800; color: var(--brand); display: none; align-items: center; gap: 6px; }
+      .copied-note.show { display: inline-flex; }
+      .pending-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+      .notice {
+        display: flex; gap: 13px; align-items: flex-start; margin-top: 16px;
+        border: 1.5px solid var(--accent); background: var(--accent-soft);
+        border-radius: var(--radius-md); padding: 16px 18px;
+      }
+      .notice svg { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 2px; color: var(--accent-strong); }
+      .notice strong { font-size: 16px; }
+      .notice p { margin: 3px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+      .chip:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
+      .cal-day.blocked { text-decoration: line-through; }
+
+      /* ---------- Portfolio ---------- */
+      .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 620px) { .pf-grid { grid-template-columns: 1fr 1fr; } }
+      .pf-tile {
+        aspect-ratio: 4 / 5; border: 1.5px dashed var(--line); border-radius: var(--radius-md);
+        background: var(--surface-2); display: grid; place-items: center; text-align: center; padding: 14px;
+        color: var(--muted);
+      }
+      .pf-tile svg { width: 30px; height: 30px; margin-bottom: 8px; color: var(--accent); }
+      .pf-tile .pt { font-weight: 800; font-size: 14px; color: var(--ink-soft); display: block; }
+      .pf-tile .ps { font-size: 12.5px; display: block; margin-top: 2px; }
+      .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      .ba-tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 4px 11px; margin-bottom: 8px; }
+      .ba-tag.after { background: var(--accent); color: var(--on-accent); }
+
+      .offline-note { margin: 14px 0 0; padding: 10px 14px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 14px; }
+      .info-list { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+      .info-list dt { font-weight: 800; color: var(--ink); }
+      .info-list dd { margin: 0; color: var(--ink-soft); white-space: pre-line; }
+      .lang-toggle button { padding: 0 12px; }
+      .chip.taken { opacity: 0.5; cursor: not-allowed; }
+      a.btn { min-height: 2.75rem; }
+      [hidden] { display: none !important; }
+      a.btn.is-off { opacity: 0.45; pointer-events: none; }
+      .lang-toggle button { padding: 0 12px; }
+      footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+      footer a { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brandmark">
+          <div class="monogram" aria-hidden="true" id="brand-mono">ML</div>
+          <div>
+            <div class="bname" id="brand-name">Mey Laffita</div>
+            <div class="bsub" data-i18n="brand_sub">Manicura · Entrenamiento</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="theme-pick">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.3" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/></svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" hidden></div>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Idioma" id="lang-toggle"></div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="backbar" id="backbar">
+        <button type="button" class="back-btn" id="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span data-i18n="back">Volver</span>
+        </button>
+      </div>
+
+      <p class="offline-note" id="offline-note" data-i18n="offline_note" hidden>Sin conexión</p>
+
+      <!-- ================= HOME ================= -->
+      <main class="view active" id="view-home">
+        <section class="hero">
+          <div class="hero-mono" aria-hidden="true" id="hero-mono">ML</div>
+          <div>
+            <h1 id="hero-name">Mey Laffita</h1>
+            <p class="roles" data-i18n="hero_roles">Manicura · Entrenadora personal</p>
+            <p class="tagline" data-i18n="hero_tag">Uñas que se notan. Fuerza que se siente. Un solo lugar para cuidarte por fuera y por dentro.</p>
+            <a class="ig" id="hero-ig" href="https://www.instagram.com/mey_laffita_fitnes" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor"/></svg>
+              <span id="hero-ig-txt">@mey_laffita_fitnes</span>
+            </a>
+          </div>
+        </section>
+
+        <nav class="navgrid" aria-label="Secciones">
+          <button type="button" class="navcard" data-goto="manicura">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5c.6 2.3.6 4.2 0 6.5-.5 1.9-2 3.4-2 5.6a4.5 4.5 0 0 0 9 0c0-2.2-1.5-3.7-2-5.6-.6-2.3-.6-4.2 0-6.5"/><path d="M12 3.2v17.6" stroke-dasharray="2.5 3.4"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="nav_svc_t">Servicios</h3>
+              <p data-i18n="nav_svc_d">Todo lo que ofrece, con precios y duración</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="tarjeta" id="nav-loyalty" hidden>
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="7.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/></svg>
+            </span>
+            <span>
+              <h3 id="loy-nav-t">Tarjeta de sellos</h3>
+              <p id="loy-nav-d"></p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="entrenamiento">
+            <span class="ic green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 6.7v10.6M3.5 9v6M17.3 6.7v10.6M20.5 9v6M6.7 12h10.6"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="nav_train_t">Entrenamiento</h3>
+              <p data-i18n="nav_train_d">Tu entreno del día, nutrición y progreso</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="mapa">
+            <span class="ic green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.3"/><path d="M12 8.2v5.3M7.8 10.2h8.4M9.6 20.8L12 13.5l2.4 7.3"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="nav_map_t">Mapa muscular</h3>
+              <p data-i18n="nav_map_d">Qué músculos trabaja cada ejercicio</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="biblioteca">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5M20.5 9.5v5M6.5 7v10M17.5 7v10M6.5 12h11"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="lib_h">Biblioteca de ejercicios</h3>
+              <p data-i18n="nav_lib_d">Busca por nombre o por grupo muscular</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="reservar">
+            <span class="ic green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9.5 15.2l2 2 3.4-3.6"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="nav_book_t">Reservar cita</h3>
+              <p data-i18n="nav_book_d">Elige día y franja; se confirma por WhatsApp</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+          <button type="button" class="navcard" data-goto="portafolio">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15.5" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 18.5l4.7-4.2 3.3 2.8 3-2.5 4 3.4"/></svg>
+            </span>
+            <span>
+              <h3 data-i18n="nav_port_t">Portafolio</h3>
+              <p data-i18n="nav_port_d">Diseños de uñas y resultados reales</p>
+            </span>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+        </nav>
+
+        <section class="today" aria-labelledby="today-h">
+          <div class="today-head">
+            <h2 id="today-h" data-i18n="today_h">Tu semana</h2>
+            <span class="streak-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.6c.3-.4 1-.2 1 .3.4 2.5 1.6 3.9 2.8 5.3 1.3 1.5 2.6 3 2.6 5.3a7 7 0 1 1-14 0c0-1.9.8-3.4 1.8-4.8.3 1 1 1.9 2 2.3-.3-2.9.6-5.5 2.3-7.7.5-.7 1-1.3 1.5-1.7z"/></svg>
+              <span data-i18n="streak">Racha: 12 días</span>
+            </span>
+          </div>
+          <div class="week-dots" id="week-dots" aria-hidden="true"></div>
+          <p class="note" id="today-note"></p>
+          <button type="button" class="go" data-goto="entrenamiento">
+            <span data-i18n="today_go">Ver el entreno de hoy</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </section>
+      </main>
+
+      <!-- ================= SERVICIOS ================= -->
+      <main class="view" id="view-manicura">
+        <div class="sec-head">
+          <h2 data-i18n="svc_h">Servicios</h2>
+          <p id="nails-intro"></p>
+        </div>
+        <div id="svc-cats"></div>
+        <section class="card">
+          <h3 data-i18n="svc_care_h">Antes de tu cita</h3>
+          <p data-i18n="svc_care_p">Llega unos minutos antes y, si quieres un diseño o un estilo concreto, trae una foto.</p>
+          <button type="button" class="btn gold" data-goto="reservar" data-i18n="nails_book">Reservar mi cita</button>
+        </section>
+      </main>
+
+      <!-- ================= TARJETA DE SELLOS ================= -->
+      <main class="view" id="view-tarjeta">
+        <div class="sec-head">
+          <h2 data-i18n="loy_h">Tarjeta de sellos</h2>
+          <p data-i18n="loy_intro">Cada visita suma un sello. Al completar la tarjeta, te llevas tu premio.</p>
+        </div>
+        <div id="loy-card"></div>
+      </main>
+
+      <!-- ================= ENTRENAMIENTO ================= -->
+      <main class="view" id="view-entrenamiento">
+        <div class="sec-head">
+          <h2 data-i18n="train_h">Entrenamiento</h2>
+          <p data-i18n="train_intro">Tu programa con Mey: el entreno ya viene preparado. Toca un ejercicio para ver su técnica, el mapa muscular y registrar tus series.</p>
+        </div>
+
+        <section class="card">
+          <div class="today-head">
+            <h3 id="wod-title">Entreno de hoy</h3>
+            <span class="tbc" id="wod-meta"></span>
+          </div>
+          <div class="chips chips-scroll" id="routine-chips" aria-label="Entrenos"></div>
+          <div id="ex-list"></div>
+          <div class="express">
+            <div>
+              <strong data-i18n="express_t">¿Sin tiempo?</strong>
+              <span data-i18n="express_d">Entreno express de 20 minutos con los dos primeros ejercicios.</span>
+            </div>
+            <button type="button" class="btn ghost" id="express-btn" data-i18n="express_btn">Empezar express</button>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn" data-goto="biblioteca" id="lib-btn">Ver todos los ejercicios</button>
+            <button type="button" class="btn ghost" data-goto="mapa" data-i18n="nav_map_t">Mapa muscular</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="nutri_h">Nutrición de hoy</h3>
+          <p style="margin:0" data-i18n="nutri_intro">Registra lo que comes por comida; Mey ajusta tus metas contigo. Valores de ejemplo de un día:</p>
+          <div class="macro-grid" id="macro-grid"></div>
+          <div id="meal-list" style="margin-top:10px"></div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="challenge_h">Reto Constancia · 4 semanas</h3>
+          <p style="margin:0" data-i18n="challenge_p">Tres hábitos al día: entreno, comida registrada y uno tuyo. El avance se mide en % de tu meta, nunca en kilos frente a las demás.</p>
+          <div class="challenge-progress">
+            <svg class="ring" viewBox="0 0 92 92" role="img" aria-label="68%">
+              <circle class="track" cx="46" cy="46" r="39" fill="none" stroke-width="9"/>
+              <circle class="prog" cx="46" cy="46" r="39" fill="none" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="245" stroke-dashoffset="78" transform="rotate(-90 46 46)"/>
+              <text x="46" y="53" text-anchor="middle" font-size="21">68%</text>
+            </svg>
+            <div>
+              <strong data-i18n="challenge_stat">Vas al 68% de tu meta</strong>
+              <p style="margin:4px 0 0" data-i18n="challenge_sub">Medallas por constancia: bronce 50% · plata 75% · oro 100%.</p>
+              <div class="medals">
+                <span class="medal hit" data-i18n="medal_b">Bronce · 50% ✓</span>
+                <span class="medal" data-i18n="medal_s">Plata · 75%</span>
+                <span class="medal" data-i18n="medal_g">Oro · 100%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="train_svc_h">Planes de entrenamiento</h3>
+          <div id="train-services"></div>
+          <p style="margin:14px 0 0" id="train-tbc"><span class="tbc" data-i18n="tbc">Por confirmar</span></p>
+        </section>
+      </main>
+
+      <!-- ================= EJERCICIO ================= -->
+      <main class="view" id="view-ejercicio">
+        <div class="sec-head">
+          <h2 id="ex-title">Ejercicio</h2>
+          <p><span class="equip-chip"><b data-i18n="equip">Equipo:</b> <span id="ex-equip"></span></span></p>
+        </div>
+        <section class="card">
+          <h3 data-i18n="ex_map_h">Técnica y mapa muscular</h3>
+          <figure class="pose-box" id="ex-pose-box">
+            <div id="ex-pose"></div>
+            <figcaption data-i18n="pose_cap">La figura, en la posición del ejercicio</figcaption>
+          </figure>
+          <div class="map-flex">
+            <figure style="margin:0">
+              <div class="map-figs">
+                <div class="map-fig">
+                  <div id="map-front"></div>
+                  <figcaption data-i18n="front">Frente</figcaption>
+                </div>
+                <div class="map-fig">
+                  <div id="map-back"></div>
+                  <figcaption data-i18n="back_lbl">Espalda</figcaption>
+                </div>
+              </div>
+            </figure>
+            <div class="legend" id="ex-legend"></div>
+          </div>
+        </section>
+        <section class="card">
+          <h3 data-i18n="tech_h">Cómo se hace</h3>
+          <ol class="tech-list" id="ex-tech"></ol>
+        </section>
+        <section class="card">
+          <h3 data-i18n="sets_h">Registra tus series</h3>
+          <div style="overflow-x:auto">
+            <table class="sets-table">
+              <colgroup>
+                <col style="width:14%" /><col style="width:19%" /><col style="width:22%" /><col style="width:16%" /><col style="width:29%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th data-i18n="th_set">Serie</th>
+                  <th data-i18n="th_reps">Reps</th>
+                  <th data-i18n="th_weight">Peso (kg)</th>
+                  <th data-i18n="th_rir">RIR</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sets-body"></tbody>
+            </table>
+          </div>
+          <div class="load-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 8v5M12 16.4v.1"/></svg>
+            <span id="ex-load-note"></span>
+          </div>
+        </section>
+      </main>
+
+      <!-- ================= BIBLIOTECA ================= -->
+      <main class="view" id="view-biblioteca">
+        <div class="sec-head">
+          <h2 data-i18n="lib_h">Biblioteca de ejercicios</h2>
+          <p data-i18n="lib_intro">Busca un ejercicio o filtra por grupo muscular.</p>
+        </div>
+        <section class="card">
+          <input type="search" class="lib-search" id="lib-search" autocomplete="off" />
+          <div class="chips chips-scroll" id="lib-cats" style="margin-top:12px"></div>
+          <div id="lib-list" style="margin-top:6px"></div>
+        </section>
+      </main>
+
+      <!-- ================= MAPA MUSCULAR ================= -->
+      <main class="view" id="view-mapa">
+        <div class="sec-head">
+          <h2 data-i18n="map_h">Mapa muscular</h2>
+          <p data-i18n="map_intro">Elige un ejercicio: la figura se coloca en la posición del ejercicio y el cuerpo, de frente y de espalda, pinta los músculos que trabajan: los principales en rojo y los secundarios en naranja, con el nombre de cada músculo al lado. Toca cualquier músculo del cuerpo para ver qué ejercicios lo trabajan.</p>
+        </div>
+        <section class="card">
+          <div class="field" style="margin-top:0">
+            <span style="display:block;font-weight:800;font-size:14.5px;margin-bottom:8px" data-i18n="map_pick">Ejercicio</span>
+            <div class="chips chips-scroll" id="map-chips"></div>
+          </div>
+          <h3 id="map-ex-name" style="margin-top:20px">Ejercicio</h3>
+          <figure class="pose-box" id="map-pose-box">
+            <div id="map-pose"></div>
+            <figcaption data-i18n="pose_cap">La figura, en la posición del ejercicio</figcaption>
+          </figure>
+          <div class="map-flex">
+            <figure style="margin:0">
+              <div class="map-figs big">
+                <div class="map-fig">
+                  <div id="map-front-big"></div>
+                  <figcaption data-i18n="front">Frente</figcaption>
+                </div>
+                <div class="map-fig">
+                  <div id="map-back-big"></div>
+                  <figcaption data-i18n="back_lbl">Espalda</figcaption>
+                </div>
+              </div>
+            </figure>
+            <div class="legend" id="map-legend"></div>
+          </div>
+          <div class="tap-panel" id="map-tap-panel" aria-live="polite"></div>
+          <p class="map-credit" data-i18n="map_credit">Mapa muscular: @emmorts/body-muscles (Apache-2.0) · Grupos musculares: free-exercise-db (Unlicense)</p>
+          <button type="button" class="btn" id="map-open-ex" style="margin-top:18px" data-i18n="map_open">Ver técnica y series</button>
+        </section>
+      </main>
+
+      <!-- ================= RESERVAR ================= -->
+      <main class="view" id="view-reservar">
+        <div class="sec-head">
+          <h2 data-i18n="book_h">Reservar cita</h2>
+          <p data-i18n="book_intro">Elige el día, el servicio y la franja que mejor te quede. Al final se genera tu mensaje de reserva, listo para copiar y enviarle a Mey por WhatsApp.</p>
+        </div>
+        <div class="notice" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.2 2"/></svg>
+          <div>
+            <strong data-i18n="pending_t">Tu reserva queda pendiente de confirmación</strong>
+            <p data-i18n="pending_p">Enviar el mensaje no reserva tu cita: queda pendiente hasta que Mey te la confirme por WhatsApp y te dé la hora exacta. Si dos personas piden el mismo día y la misma franja, Mey confirma a quien le escribió primero y a la otra le ofrece otro horario.</p>
+          </div>
+        </div>
+        <section class="card" id="info-card" hidden>
+          <h3 data-i18n="info_h">Dónde y cómo</h3>
+          <dl class="info-list" id="info-list"></dl>
+        </section>
+        <section class="card">
+          <div class="cal-head">
+            <h3 id="cal-title">Mes</h3>
+            <div class="cal-nav">
+              <button type="button" id="cal-prev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" id="cal-next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal-dow"></div>
+          <div class="cal-grid" id="cal-grid" style="margin-top:4px"></div>
+
+          <div class="field">
+            <label for="book-service" data-i18n="book_svc">Servicio</label>
+            <select id="book-service"></select>
+          </div>
+          <div class="field">
+            <span style="display:block;font-weight:800;font-size:14.5px;margin-bottom:8px" data-i18n="book_slot">Horario</span>
+            <div class="chips" id="slot-chips"></div>
+            <p class="pending-note" id="hours-note" data-i18n="hours_tbc">Son bloques de dos horas: elige el que mejor te quede y Mey te confirma la cita por WhatsApp.</p>
+            <p class="pending-note" data-i18n="blocked_note">Elige primero un día en el calendario: los horarios que Mey haya bloqueado aparecen como no disponibles y no se pueden elegir. Si un día completo está bloqueado, tampoco se puede elegir en el calendario.</p>
+          </div>
+          <div class="field">
+            <label for="book-name" data-i18n="book_name">Tu nombre</label>
+            <input type="text" id="book-name" autocomplete="name" data-i18n-ph="book_name_ph" placeholder="Ej.: María" />
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="msg_h">Tu mensaje de reserva</h3>
+          <textarea class="msg-box" id="book-msg" readonly></textarea>
+          <div class="book-actions">
+            <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 9.3c.3 1.9 1.6 3.4 3.6 4.3l1.2-1.1 1.9.9c-.2 1.2-1 1.7-2.1 1.7-3 0-6.4-3.4-6.4-6.4 0-1.1.6-1.9 1.7-2.1l.9 1.9z"/></svg>
+              <span data-i18n="wa_btn">Enviar por WhatsApp</span>
+            </a>
+            <button type="button" class="btn gold" id="copy-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15h-1A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/></svg>
+              <span data-i18n="copy_btn">Copiar mensaje</span>
+            </button>
+            <span class="copied-note" id="copied-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+              <span data-i18n="copied">¡Copiado! Pégalo en el WhatsApp de Mey.</span>
+            </span>
+          </div>
+          <p class="pending-note" id="wa-tbc" data-i18n="wa_tbc">El número de WhatsApp de Mey está por confirmar: en cuanto esté, este botón enviará el mensaje directo.</p>
+        </section>
+      </main>
+
+      <!-- ================= PORTAFOLIO ================= -->
+      <main class="view" id="view-portafolio">
+        <div class="sec-head">
+          <h2 data-i18n="port_h">Portafolio</h2>
+          <p data-i18n="port_intro">El trabajo de Mey en imágenes: diseños de uñas y el progreso de sus clientas de entrenamiento. Los espacios quedan listos para sus fotos.</p>
+        </div>
+        <section class="card">
+          <h3 data-i18n="port_nails_h">Diseños de manicura</h3>
+          <div class="pf-grid" id="pf-nails"></div>
+        </section>
+        <section class="card">
+          <h3 data-i18n="port_train_h">Resultados de entrenamiento</h3>
+          <div id="pf-ba"></div>
+        </section>
+      </main>
+
+      <footer>
+        <span data-i18n="foot_l">Mey Laffita · Manicura y entrenamiento personal</span>
+        <a id="foot-ig" href="https://www.instagram.com/mey_laffita_fitnes" target="_blank" rel="noopener">Instagram · @mey_laffita_fitnes</a>
+      </footer>
+    </div>
+    <script src="mapa-cuerpo.js?v=9"></script>
+    <script src="textos.js?v=9"></script>
+    <script src="contenido.js?v=9"></script>
+    <script src="ejercicios.js?v=9"></script>
+    <script src="app.js?v=9"></script>
+  </body>
+</html>

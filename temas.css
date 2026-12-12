@@ -1,0 +1,94 @@
+/* Apariencias (temas de color) de la página y del panel.
+   Se elige en el panel → "Mi página" → "Apariencia" y se publica en
+   datos.json (marca.tema). Sin tema, se usa "esmeralda" (verde y oro),
+   que son los colores de base escritos en index.html y panel.html. */
+
+/* ---------- Rosa y oro rosa ---------- */
+html[data-tema="rosa"] {
+  --bg: #fbf4f3; --bg-soft: #f5e8e7; --surface: #fffbfa; --surface-2: #fcf3f2;
+  --ink: #2b1a20; --ink-soft: #5a4148; --muted: #85666e; --line: #ead3d6;
+  --brand: #a33d5c; --brand-deep: #5c1f36; --brand-ink: #ffffff;
+  --accent: #c48a5e; --accent-strong: #8f5a38; --accent-soft: #f7e3d6;
+  --on-accent: #2a1408; --mono-ink: #ffe9dc;
+  --shadow: 0 10px 30px rgba(92, 31, 54, 0.10); --shadow-sm: 0 3px 12px rgba(92, 31, 54, 0.08);
+  --hero-bg: linear-gradient(135deg, #4a1730 0%, #7a2948 60%, #a3446a 100%);
+  --hero-shadow: 0 14px 34px rgba(74, 23, 48, 0.28);
+  --hero-text: #f8e6ea; --hero-title: #fff7f8; --hero-gold: #fbe1cc;
+  --hero-ring: #f0c0a0; --hero-ring-soft: rgba(240, 192, 160, 0.7);
+  --hero-mono-ink: #ffe9dc; --hero-mono-bg: rgba(255, 255, 255, 0.07);
+  --hero-link: #ffe9dc; --hero-link-line: rgba(255, 233, 220, 0.6);
+  --hero-dots: rgba(245, 205, 174, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-tema="rosa"] {
+    --bg: #170d11; --bg-soft: #1d1116; --surface: #24151b; --surface-2: #2a1920;
+    --ink: #f7ecef; --ink-soft: #dcc4ca; --muted: #a98c94; --line: #3e2731;
+    --brand: #d0728f; --brand-deep: #3a1424; --brand-ink: #1a0d12;
+    --accent: #e0a882; --accent-strong: #ecbd9c; --accent-soft: #3d2a22;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45); --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ---------- Violeta y champán ---------- */
+html[data-tema="violeta"] {
+  --bg: #f6f3fb; --bg-soft: #ece6f6; --surface: #fdfbff; --surface-2: #f7f3fd;
+  --ink: #221a2e; --ink-soft: #4d4260; --muted: #75698a; --line: #ddd3ec;
+  --brand: #6a45a6; --brand-deep: #34205c; --brand-ink: #ffffff;
+  --accent: #b48a4a; --accent-strong: #7f5d24; --accent-soft: #f1e6cf;
+  --on-accent: #22160a; --mono-ink: #f7eed8;
+  --shadow: 0 10px 30px rgba(52, 32, 92, 0.10); --shadow-sm: 0 3px 12px rgba(52, 32, 92, 0.08);
+  --hero-bg: linear-gradient(135deg, #22143f 0%, #3b2468 60%, #5a3a94 100%);
+  --hero-shadow: 0 14px 34px rgba(34, 20, 63, 0.30);
+  --hero-text: #ebe4f7; --hero-title: #fbf8ff; --hero-gold: #e8c98a;
+  --hero-ring: #d9b874; --hero-ring-soft: rgba(217, 184, 116, 0.7);
+  --hero-mono-ink: #f7eed8; --hero-mono-bg: rgba(255, 255, 255, 0.06);
+  --hero-link: #f7eed8; --hero-link-line: rgba(247, 238, 216, 0.6);
+  --hero-dots: rgba(232, 201, 138, 0.26);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-tema="violeta"] {
+    --bg: #110d18; --bg-soft: #161120; --surface: #1c1628; --surface-2: #221b30;
+    --ink: #f1ecfa; --ink-soft: #cfc4e2; --muted: #998fb0; --line: #33294a;
+    --brand: #a07fdc; --brand-deep: #24163f; --brand-ink: #140d20;
+    --accent: #dcbc7c; --accent-strong: #e9cf97; --accent-soft: #352d1f;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45); --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ---------- Claro (nude): siempre claro, aunque el teléfono esté en modo oscuro ---------- */
+html[data-tema="claro"] {
+  color-scheme: light;
+  --bg: #fbf8f5; --bg-soft: #f3ede6; --surface: #ffffff; --surface-2: #faf6f1;
+  --ink: #2a221c; --ink-soft: #5a4d42; --muted: #7e7064; --line: #e7ddd2;
+  --brand: #84604a; --brand-deep: #5e4535; --brand-ink: #ffffff;
+  --accent: #c9a27a; --accent-strong: #7a5934; --accent-soft: #f3e6d6;
+  --on-accent: #2a1c0e; --mono-ink: #f6ece2;
+  --danger: #a33b2e; --ok: #1d6b45; --ok-soft: #dcefe3; --danger-soft: #fbe4e1;
+  --shadow: 0 10px 30px rgba(94, 69, 53, 0.10); --shadow-sm: 0 3px 12px rgba(94, 69, 53, 0.08);
+  --hero-bg: linear-gradient(135deg, #f6ece2 0%, #efe0d1 60%, #e7d3c0 100%);
+  --hero-shadow: 0 14px 34px rgba(94, 69, 53, 0.14);
+  --hero-text: #4a3d33; --hero-title: #2a221c; --hero-gold: #6b4b38;
+  --hero-ring: #a98262; --hero-ring-soft: rgba(169, 130, 98, 0.55);
+  --hero-mono-ink: #5e4535; --hero-mono-bg: rgba(255, 255, 255, 0.55);
+  --hero-link: #5e4535; --hero-link-line: rgba(94, 69, 53, 0.45);
+  --hero-dots: rgba(132, 96, 74, 0.18);
+}
+
+/* ---------- Noche y oro: siempre oscuro ---------- */
+html[data-tema="noche"] {
+  color-scheme: dark;
+  --bg: #0b0b0c; --bg-soft: #111113; --surface: #17171a; --surface-2: #1c1c20;
+  --ink: #f4f1ea; --ink-soft: #cfc8b8; --muted: #9a9384; --line: #2c2b30;
+  --brand: #d4af5a; --brand-deep: #1a1710; --brand-ink: #17130a;
+  --accent: #d4af5a; --accent-strong: #e6c77f; --accent-soft: #2e2715;
+  --on-accent: #17130a; --mono-ink: #f4e3b8;
+  --danger: #ff8a80; --ok: #7fd3a3; --ok-soft: #173826; --danger-soft: #3b1a17;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5); --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.4);
+  --hero-bg: linear-gradient(135deg, #050505 0%, #141416 60%, #222226 100%);
+  --hero-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --hero-text: #e7e1d2; --hero-title: #faf6ec; --hero-gold: #e2bf6c;
+  --hero-ring: #d4af5a; --hero-ring-soft: rgba(212, 175, 90, 0.7);
+  --hero-mono-ink: #f4e3b8; --hero-mono-bg: rgba(255, 255, 255, 0.05);
+  --hero-link: #f4e3b8; --hero-link-line: rgba(244, 227, 184, 0.55);
+  --hero-dots: rgba(226, 191, 108, 0.22);
+}
